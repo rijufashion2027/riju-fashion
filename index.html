@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIJU FASHION | Online Shopping</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f5f8;color:#222;transition:.3s}
+body.dark{background:#171717;color:white}
+header{background:#172b80;color:white;padding:17px 5%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:#ffd43b}
+.search{display:flex;flex:1;max-width:480px}
+.search input{width:100%;padding:12px;border:0;border-radius:5px 0 0 5px}
+.search button{padding:12px;background:#ffd43b;border:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.actions button{padding:10px;border:0;border-radius:5px;cursor:pointer}
+nav{background:#243e9b;padding:14px 5%;display:flex;gap:25px;overflow:auto}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+.hero{margin:20px auto;width:92%;padding:55px 20px;text-align:center;background:linear-gradient(120deg,#172b80,#637de5);color:white;border-radius:12px}
+.hero h1{font-size:clamp(27px,5vw,45px);margin-bottom:12px}
+.hero button{padding:13px 25px;background:#ffd43b;border:0;border-radius:5px;font-weight:bold;margin-top:20px}
+section{width:92%;margin:30px auto}
+h2{margin-bottom:18px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat{padding:17px;background:white;border-radius:8px;text-align:center;cursor:pointer;font-weight:bold}
+.cat span{display:block;font-size:30px;margin-bottom:8px}
+.dark .cat,.dark .product,.dark .cartbox{background:#292929;color:white}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{padding:10px 16px;border:0;border-radius:5px;background:#ddd;cursor:pointer}
+.filters button.active{background:#172b80;color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product{background:white;border-radius:9px;overflow:hidden;box-shadow:0 2px 8px #0001}
+.product img{width:100%;height:190px;object-fit:cover}
+.details{padding:13px}
+.details h3{font-size:16px;margin-bottom:9px}
+.price{color:#159447;font-weight:bold;font-size:19px}
+.old{color:#888;text-decoration:line-through;font-size:13px;margin-left:6px}
+.product button{width:100%;padding:10px;border:0;border-radius:5px;margin-top:8px;cursor:pointer;font-weight:bold}
+.buy{background:#ffd43b}
+.add{background:#172b80;color:white}
+.wish{background:#eee}
+.badge{color:#e63946;font-size:12px;font-weight:bold;margin-bottom:7px}
+.cartbox{background:white;padding:20px;border-radius:9px}
+.cartitem{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ddd}
+.cartitem button{background:#e63946;color:white;border:0;padding:7px;border-radius:4px}
+.checkout{padding:12px 20px;background:#159447;color:white;border:0;border-radius:5px;margin-top:15px}
+.coupon{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.coupon input{padding:10px;max-width:180px}
+.coupon button{padding:10px;background:#172b80;color:white;border:0}
+footer{background:#172b80;color:white;text-align:center;padding:35px 15px;margin-top:40px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modalbox{background:white;color:#222;padding:20px;border-radius:10px;max-width:400px;width:100%;max-height:90vh;overflow:auto}
+.modalbox img{width:100%;height:200px;object-fit:cover}
+.modalbox button{padding:10px;margin-top:10px;border:0;border-radius:5px;background:#172b80;color:white}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){.categories{grid-template-columns:repeat(2,1fr)}.top{justify-content:center}.search{min-width:100%}.products{gap:10px}.product img{height:150px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<div class="logo">👕 RIJU FASHION</div>
+<div class="search">
+<input id="search" placeholder="Search products..." oninput="render()">
+<button onclick="render()">Search</button>
+</div>
+<div class="actions">
+<button onclick="showCart()">🛒 Cart (<span id="count">0</span>)</button>
+<button onclick="showWishlist()">❤️ Wishlist</button>
+<button onclick="toggleDark()">🌙</button>
+</div>
+</div>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#cart">My Cart</a>
+<a href="#about">About</a>
+</nav>
+
+<div class="hero">
+<h1>WELCOME TO RIJU FASHION</h1>
+<p>Discover Your Style. Shop Your Favourite Products.</p>
+<p>🔥 BIG SALE - UP TO 40% OFF 🔥</p>
+<button onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button>
+</div>
+
+<section id="categories">
+<h2>🛍️ Shop By Category</h2>
+<div class="categories">
+<div class="cat" onclick="filter('Men')"><span>👔</span>Men</div>
+<div class="cat" onclick="filter('Women')"><span>👗</span>Women</div>
+<div class="cat" onclick="filter('Kids')"><span>🧒</span>Kids</div>
+<div class="cat" onclick="filter('Shoes')"><span>👟</span>Shoes</div>
+<div class="cat" onclick="filter('Bags')"><span>🎒</span>Bags</div>
+<div class="cat" onclick="filter('Accessories')"><span>⌚</span>Accessories</div>
+<div class="cat" onclick="filter('All')"><span>🛒</span>All Products</div>
+<div class="cat" onclick="filter('All')"><span>🔥</span>Trending</div>
+</div>
+</section>
+
+<section id="products">
+<h2>🔥 Trending Products</h2>
+<div class="filters">
+<button class="active" onclick="filter('All')">All</button>
+<button onclick="filter('Men')">Men</button>
+<button onclick="filter('Women')">Women</button>
+<button onclick="filter('Kids')">Kids</button>
+<button onclick="filter('Shoes')">Shoes</button>
+<button onclick="filter('Bags')">Bags</button>
+<button onclick="filter('Accessories')">Accessories</button>
+</div>
+<div class="products" id="productList"></div>
+</section>
+
+<section id="cart">
+<h2>🛒 Shopping Cart</h2>
+<div class="cartbox">
+<div id="cartItems">Your cart is empty.</div>
+<div class="coupon">
+<input id="coupon" placeholder="Coupon code">
+<button onclick="applyCoupon()">Apply Coupon</button>
+</div>
+<p id="discountMsg"></p>
+<h3 id="total" style="margin-top:15px">Total: ₹0</h3>
+<button class="checkout" onclick="checkout()">Proceed to Checkout</button>
+</div>
+</section>
+
+<section id="about">
+<h2>About RIJU FASHION</h2>
+<p>Welcome to Riju Fashion! Discover fashion, style and quality products at affordable prices.</p>
+</section>
+
+<footer>
+<h2>RIJU FASHION</h2>
+<p>Your Style, Your Choice.</p>
+<p>Contact: Add your business email here</p>
+<p>© 2026 Riju Fashion. All Rights Reserved.</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modalbox" id="modalContent"></div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Classic T-Shirt",cat:"Men",price:499,old:799,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+{id:2,name:"Premium Shirt",cat:"Men",price:799,old:1199,img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"},
+{id:3,name:"Denim Jeans",cat:"Men",price:999,old:1499,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"},
+{id:4,name:"Women's Fashion Dress",cat:"Women",price:1199,old:1799,img:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500"},
+{id:5,name:"Women's Top",cat:"Women",price:599,old:899,img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500"},
+{id:6,name:"Kids Clothing",cat:"Kids",price:399,old:599,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"},
+{id:7,name:"Sport Shoes",cat:"Shoes",price:1499,old:2199,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{id:8,name:"Casual Sneakers",cat:"Shoes",price:1299,old:1899,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500"},
+{id:9,name:"Fashion Backpack",cat:"Bags",price:699,old:999,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"},
+{id:10,name:"Ladies Handbag",cat:"Bags",price:899,old:1399,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
+{id:11,name:"Classic Watch",cat:"Accessories",price:999,old:1499,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+{id:12,name:"Sunglasses",cat:"Accessories",price:499,old:799,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"}
+];
+
+let cart=[];
+let wishlist=[];
+let currentFilter="All";
+let discount=0;
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>
+(currentFilter==="All"||p.cat===currentFilter)&&
+p.name.toLowerCase().includes(q)
+);
+document.getElementById("productList").innerHTML=list.map(p=>`
+<div class="product">
+<img src="${p.img}" alt="${p.name}">
+<div class="details">
+<div class="badge">🔥 SPECIAL OFFER</div>
+<h3>${p.name}</h3>
+<div class="price">₹${p.price}<span class="old">₹${p.old}</span></div>
+<button class="buy" onclick="showDetails(${p.id})">BUY NOW</button>
+<button class="add" onclick="addCart(${p.id})">ADD TO CART</button>
+<button class="wish" onclick="addWish(${p.id})">❤️ WISHLIST</button>
+</div></div>`).join("")||"No products found";
+}
+
+function filter(cat){
+currentFilter=cat;
+document.getElementById("products").scrollIntoView();
+render();
+}
+
+function addCart(id){
+let p=products.find(x=>x.id===id);
+let item=cart.find(x=>x.id===id);
+if(item)item.qty++;
+else cart.push({...p,qty:1});
+updateCart();
+alert(p.name+" added to cart!");
+}
+
+function updateCart(){
+document.getElementById("count").innerText=cart.reduce((s,p)=>s+p.qty,0);
+let html=cart.map(p=>`
+<div class="cartitem">
+<div>${p.name}<br>₹${p.price} × ${p.qty}</div>
+<div>
+<button onclick="removeCart(${p.id})">Remove</button>
+<button onclick="changeQty(${p.id},1)">+</button>
+<button onclick="changeQty(${p.id},-1)">-</button>
+</div>
+</div>`).join("");
+document.getElementById("cartItems").innerHTML=html||"Your cart is empty.";
+let sum=cart.reduce((s,p)=>s+p.price*p.qty,0);
+document.getElementById("total").innerText="Total: ₹"+Math.max(0,sum-discount);
+}
+
+function removeCart(id){
+cart=cart.filter(p=>p.id!==id);
+updateCart();
+}
+
+function changeQty(id,n){
+let p=cart.find(x=>x.id===id);
+if(!p)return;
+p.qty+=n;
+if(p.qty<=0)removeCart(id);
+else updateCart();
+}
+
+function applyCoupon(){
+if(document.getElementById("coupon").value.trim().toUpperCase()==="RIJU10"){
+let sum=cart.reduce((s,p)=>s+p.price*p.qty,0);
+discount=Math.round(sum*.10);
+document.getElementById("discountMsg").innerText="10% discount applied!";
+}else{
+discount=0;
+document.getElementById("discountMsg").innerText="Invalid coupon code.";
+}
+updateCart();
+}
+
+function addWish(id){
+if(!wishlist.includes(id))wishlist.push(id);
+alert("Added to Wishlist!");
+}
+
+function showWishlist(){
+let names=wishlist.map(id=>products.find(p=>p.id===id).name);
+alert(names.length? "Your Wishlist:\n"+names.join("\n"):"Your Wishlist is empty.");
+}
+
+function showDetails(id){
+let p=products.find(x=>x.id===id);
+document.getElementById("modalContent").innerHTML=`
+<img src="${p.img}" alt="${p.name}">
+<h2 style="margin-top:12px">${p.name}</h2>
+<p>Category: ${p.cat}</p>
+<h3 style="color:green;margin-top:10px">₹${p.price}</h3>
+<p style="margin-top:10px">Special fashion collection from Riju Fashion.</p>
+<button onclick="addCart(${id});closeModal()">Add to Cart</button>
+<button onclick="closeModal()" style="background:#555">Close</button>`;
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function showCart(){
+document.getElementById("cart").scrollIntoView();
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function checkout(){
+if(cart.length===0){
+alert("Your cart is empty!");
+return;
+}
+alert("Your cart is ready! Real ordering and payment setup is not connected yet.");
+}
+
+render();
+updateCart();
+</script>
+
+</body>
+</html>
